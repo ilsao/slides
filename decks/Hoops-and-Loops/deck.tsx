@@ -2,7 +2,7 @@ import type { ComponentType, CSSProperties } from 'react';
 import { defineDeck, type SlideRenderProps } from '../../src/presentation';
 import { Heading } from './Primitives';
 import { Agenda, Closing, Cover, FrostBackground, Opener, PhotoBackground, PhotographsReady, photographs, type PhotoId, type SectionInfo } from './Photo';
-import { ArchResults, Baseline, BucketedMuon, DistributedMuon, GatedAttention, GatedScale, Heatmap, Law, Ple, Refine, Stem, SweepDesign, Winner, type SceneProps } from './Scenes';
+import { ArchResults, Baseline, DistributedExpertMuon, DistributedMuon, GatedAttention, GatedScale, Heatmap, Law, Ple, Refine, Stem, SweepDesign, Winner, type SceneProps } from './Scenes';
 import { Combine, OpenQuestions, RankShift, Ranking, References, Seeds, Strips, Takeaways } from './DataScenes';
 import { hoopsTransition } from './motion';
 import { springVars } from './springs';
@@ -13,7 +13,7 @@ import './styles.css';
 export const sections: Record<string, SectionInfo> = {
   intro: { id: 'intro', label: 'Overview', question: '', photo: 'dawn', accent: '#6b5bb5' },
   hyper: { id: 'hyper', label: 'Hyperparameters', question: 'LR, batch, AdamW multiplier, decay', photo: 'canopy', accent: '#2668ac' },
-  infra: { id: 'infra', label: 'Parallelism', question: 'Muon on sharded experts', photo: 'ranges', accent: '#13808a' },
+  infra: { id: 'infra', label: 'Parallelism', question: 'Splitting Newton–Schulz across GPUs', photo: 'ranges', accent: '#13808a' },
   arch: { id: 'arch', label: 'Architecture', question: 'PLE, STEM, gated attention', photo: 'branches', accent: '#a65a1f' },
   data: { id: 'data', label: 'Data', question: '25 DataDecide recipes', photo: 'water', accent: '#1f8a52' },
   results: { id: 'results', label: 'Results', question: 'What happens when we combine the best data and architecture?', photo: 'sunlit', accent: '#a8741a' },
@@ -45,8 +45,8 @@ export const hoopsPages: Page[] = [
   { id: 'winner', title: 'The best settings across 19 runs', steps: 1, section: 'hyper', kind: 'content', scene: Winner, source: log },
 
   opener('infra'),
-  { id: 'distributed-muon', title: 'Distributed Muon', steps: 1, section: 'infra', kind: 'content', scene: DistributedMuon, source: arxiv('Muon is Scalable for LLM Training · arXiv 2502.16982 · Algorithm 1', '2502.16982') },
-  { id: 'bucketed-muon', title: 'Bucketed Expert Muon (schematic)', steps: 1, section: 'infra', kind: 'content', scene: BucketedMuon, source: log },
+  { id: 'distributed-muon', title: 'Distributed Muon: one owner per matrix', steps: 1, section: 'infra', kind: 'content', scene: DistributedMuon, source: { label: 'Source: Upwash DistributedMuon · roadmap 038 benchmark' } },
+  { id: 'distributed-expert-muon', title: 'Distributed Expert Muon: batch same-shape experts', steps: 1, section: 'infra', kind: 'content', scene: DistributedExpertMuon, source: { label: 'Source: Upwash DistributedExpertMuon · roadmap 038 benchmark' } },
 
   opener('arch'),
   { id: 'ple', title: 'PLE gives each layer a token-specific vector', steps: 1, section: 'arch', kind: 'content', scene: Ple, source: { label: 'Raschka · LLM Architecture Gallery · Per-Layer Embeddings', url: 'https://sebastianraschka.com/llm-architecture-gallery/per-layer-embeddings/' } },
