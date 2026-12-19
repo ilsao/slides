@@ -30,7 +30,7 @@ export function App() {
   }, [route]);
   if (route.pathname === '/') return <Gallery/>;
   if (route.pathname === '/presenter') return <div className="route-loading" role="status">返回首頁…</div>;
-  const match = route.pathname.match(/^\/([a-z0-9-]+)$/);
+  const match = route.pathname.match(/^\/([A-Za-z0-9-]+)$/);
   const entry = match && deckEntries.find(entry => entry.id === match[1]);
   return entry ? <DeckPage entry={entry} fresh={route.fresh}/> : <Status title="找不到頁面" description="這份簡報不存在，或網址已變更。"/>;
 }

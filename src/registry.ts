@@ -20,6 +20,10 @@ export const deckEntries: DeckEntry[] = [
     coverMosaic: ['continuous', 'gpu', 'flash-title', 'paging', 'roofline', 'standard', 'kv', 'takeaway'],
   },
   {
+    id: 'Not-All-Equal-Tensors-Are-Equal', title: 'Not All Equal Tensors Are Equal',
+    load: () => import('../decks/Not-All-Equal-Tensors-Are-Equal/deck').then(module => module.notAllEqualDeck),
+  },
+  {
     id: 'mirage', title: 'Mirage',
     load: () => import('../decks/Mirage/deck').then(module => module.mirageDeck),
   },

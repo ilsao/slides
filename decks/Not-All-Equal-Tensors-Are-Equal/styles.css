@@ -1,0 +1,160 @@
+@font-face{font-family:'NE Sans';src:url('/fonts/IBMPlexSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'NE Sans';src:url('/fonts/IBMPlexSans-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'NE Sans';src:url('/fonts/IBMPlexSans-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'NE Mono';src:url('/fonts/IBMPlexMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+
+/* Black on white. The blue marks the one value or row a slide is about, nothing else. */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"]{--ink:#111;--mark:#1f5f8b;--mark-bg:#dfeaf3;--rule:#111;--font:'NE Sans',sans-serif;--mono:'NE Mono',monospace}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .presentation-player{background:#fff}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-slide{width:1600px;height:900px;box-sizing:border-box;position:relative;overflow:hidden;padding:72px 112px 80px;background:#fff;color:var(--ink);font:400 34px/1.45 var(--font);display:flex;flex-direction:column;text-align:left}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-slide *{box-sizing:border-box}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-slide :is(h1,h2,h3,p,ul,dl,dd,table){margin:0}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-slide b,[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-slide th{font-weight:600}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-slide code,[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-mono{font-family:var(--mono)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-slide a{color:inherit}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-title{font-size:54px;line-height:1.2;font-weight:600}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:56px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-page{position:absolute;right:112px;bottom:40px;font-size:20px;font-variant-numeric:tabular-nums}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-point{font-size:36px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-mark-text{color:var(--mark);fill:var(--mark)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-issue{font-family:var(--mono);font-size:.8em;text-decoration:none}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] [data-show="false"]{visibility:hidden}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tex-block .katex-display{margin:0;text-align:left}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tex-block .katex-display>.katex{text-align:left}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .num{text-align:right;font-variant-numeric:tabular-nums}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-cols{display:grid;grid-template-columns:1fr 1fr;gap:96px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-cols h3{font-size:38px;font-weight:600;margin-bottom:16px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-list{padding-left:1.1em;display:flex;flex-direction:column;gap:28px;font-size:38px}
+
+/* Tables */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-table{border-collapse:collapse;font-size:30px;font-variant-numeric:tabular-nums;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-table th{text-align:left;padding:12px 28px 12px 0;border-bottom:1px solid var(--rule)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-table td{padding:12px 28px 12px 0}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-table :is(th,td).num{padding:12px 0 12px 40px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-table tr[data-mark] td{color:var(--mark)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-plain-table{border-collapse:collapse;font-size:34px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-plain-table th{text-align:left;padding:10px 48px 10px 0;vertical-align:top}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-plain-table td{padding:10px 0}
+
+/* Matrices and storage */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-matrix{display:inline-grid;gap:4px 20px;padding:8px 18px;position:relative;font-size:30px;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-matrix::before,[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-matrix::after{content:'';position:absolute;top:0;bottom:0;width:9px;border:2px solid var(--ink)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-matrix::before{left:0;border-right:0}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-matrix::after{right:0;border-left:0}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-matrix>span{padding:0 6px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] [data-mark]:is(span){background:var(--mark-bg);color:var(--mark)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-matrix-sm{font-size:24px;gap:2px 12px;padding:6px 12px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-storage{display:flex;align-items:center;gap:16px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-storage>span:empty{display:none}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-storage>span{width:36px;font-size:26px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-storage>div{display:flex;border:1.5px solid var(--ink)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-storage>div>span{display:flex}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-storage>div>span+span{border-left:1.5px solid var(--ink)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-storage i{font-style:normal;width:46px;text-align:center;font-size:24px;padding:4px 0}
+
+/* Cover */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-cover{display:flex;flex-direction:column;gap:12px;font-size:30px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-cover h1{font-size:84px;line-height:1.1;font-weight:600}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-cover h2{font-size:42px;font-weight:400;margin-bottom:72px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-cover-authors{font-weight:500}
+
+/* Representation */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-repr{display:flex;flex-direction:column;gap:64px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-repr>.me-tex-block .katex{font-size:1.5em}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-repr-rows{display:flex;flex-direction:column;gap:36px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-repr-row{display:grid;grid-template-columns:60px auto auto 1fr;gap:40px;align-items:center}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-repr-row>b{font-size:40px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-repr-row>span{font-size:28px}
+
+/* Motivation */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-flow{display:grid;grid-template-columns:auto auto auto auto auto;justify-content:start;align-items:center;gap:40px 48px;font-size:40px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-flow small{font-size:26px;font-family:var(--font)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-flow code{font-size:34px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-wrong{color:var(--mark);font-weight:600}
+
+/* Challenge */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-chal{display:flex;flex-direction:column;gap:72px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-chal-row{display:grid;grid-template-columns:400px 120px 260px 1fr;align-items:center;gap:24px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-chal-row>.me-matrix{justify-self:start}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-op{font-family:var(--mono);font-size:26px;text-align:center}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-op::after{content:' →'}
+
+/* Overview diagram */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-arch{width:1290px;height:513px;align-self:center;overflow:visible;font-family:var(--font)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-arch [data-dim]{opacity:.2}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-arch :is(g,path,text){transition:opacity .3s}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-region rect{fill:var(--mark-bg)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-node rect{fill:#fff;stroke:var(--ink);stroke-width:2}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-node text{text-anchor:middle;fill:var(--ink)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-node-title{font-size:30px;font-weight:500}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-node-sub{font-size:26px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-edges path{fill:none;stroke:var(--ink);stroke-width:2;marker-end:url(#me-ah)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-edges .me-feedback{stroke-dasharray:8 7}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-edge-labels text{font-size:26px;fill:var(--ink);font-style:italic}
+
+/* Objective */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-objective{display:flex;flex-direction:column;gap:72px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-objective>.me-tex-block .katex{font-size:1.7em}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-defs{display:grid;grid-template-columns:90px 1fr;gap:20px 24px;align-items:baseline}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-defs dt .katex{font-size:1.2em}
+
+/* Construction */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-steps{display:grid;grid-template-columns:48px 220px 1fr;row-gap:28px;align-items:baseline}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-steps>div{display:contents}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-steps .katex{font-size:1.15em}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-steps>div:last-child .katex{color:var(--mark)}
+
+/* Example */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-example{display:grid;grid-template-columns:120px repeat(5,1fr);align-items:center;row-gap:12px;font-size:26px;font-variant-numeric:tabular-nums}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-example>div{display:flex;justify-content:center;position:relative}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-ex-head{height:84px;align-items:flex-end}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-ex-head b{font-size:34px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-ex-op{position:absolute;left:0;top:0;transform:translateX(-50%);font:22px var(--mono);white-space:nowrap}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-ex-op::after{content:' →'}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-ex-label{font-size:24px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-ex-storage{display:flex;flex-direction:column;gap:10px;padding-left:120px}
+
+/* Search */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-search{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-search>div{display:flex;flex-direction:column;gap:28px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-search .katex{font-size:1.3em}
+
+/* Oracles */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-oracles{display:grid;grid-template-columns:560px 1fr;gap:96px;align-items:center}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-pair-grid{display:grid;grid-template-columns:150px 1fr 90px 1fr;align-items:center;row-gap:8px;text-align:center;font-size:30px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-pair-grid>b:nth-child(4n+1){text-align:left}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-cell{border:2px solid var(--ink);padding:14px 0}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-cell-mark{border-color:var(--mark);background:var(--mark-bg)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-ro{color:var(--mark);font-weight:600}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tol-wrap{display:flex;flex-direction:column;gap:24px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tol{width:100%;height:auto;font-family:var(--font)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tol text{font-size:26px;text-anchor:middle;fill:var(--ink)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tol text.me-mark-text{fill:var(--mark)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tol-axis{stroke:var(--ink);stroke-width:2}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tol-g0{fill:#fff;stroke:var(--mark);stroke-width:3}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tol-c{fill:var(--ink)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tol-g1{fill:var(--mark)}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tol-span{stroke:var(--mark);stroke-width:2}
+
+/* Setup, results */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-setup{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-config :is(th,td):not(:first-child){text-align:center;width:90px;padding-right:0}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-overall{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:start}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-rq1{align-self:flex-start;font-size:34px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-rq1 :is(th,td){padding-right:72px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-figure{font-size:56px;font-weight:600;margin-top:40px;font-variant-numeric:tabular-nums}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-cols .me-figure+p{font-size:28px}
+
+/* RQ3 chart */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-chart{display:flex;flex-direction:column;gap:4px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-chart-head,[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-row{display:grid;grid-template-columns:220px 1fr 200px;gap:24px;align-items:center}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-chart-head{font-size:24px;padding-bottom:8px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-row{height:62px;font-size:30px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-track{position:relative;height:30px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar{height:100%;background:#b8bec4}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-value{position:absolute;top:50%;transform:translate(14px,-50%);font-size:24px;font-variant-numeric:tabular-nums}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-row[data-mark]{color:var(--mark);font-weight:600}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-row[data-mark] .me-bar{background:var(--mark)}
+
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-questions{font-size:44px;font-weight:600}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-slide[data-still="true"] *{transition:none!important}

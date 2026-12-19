@@ -1,0 +1,4 @@
+html,body{margin:0;background:#e9ebee}
+.me-review{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+.me-review-page{width:1600px;height:900px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+@media print{html,body{background:#fff}.me-review{padding:0;gap:0}.me-review-page{box-shadow:none;break-after:page}@page{size:1600px 900px;margin:0}}

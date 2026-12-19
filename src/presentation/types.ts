@@ -55,7 +55,7 @@ export type DeckDefinition = {
 
 /** Content and visuals belong to the deck; this contract only describes playback. */
 export function defineDeck<T extends DeckDefinition>(deck: T): T {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(deck.id)) throw new Error('Deck IDs must be URL-safe slugs.');
+  if (!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(deck.id)) throw new Error('Deck IDs must be URL-safe slugs.');
   if (!deck.slides.length || new Set(deck.slides.map(slide => slide.id)).size !== deck.slides.length)
     throw new Error(`Deck ${deck.id} needs slides with unique IDs.`);
   if (!Number.isFinite(deck.size.width) || !Number.isFinite(deck.size.height) || deck.size.width <= 0 || deck.size.height <= 0)
