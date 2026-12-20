@@ -21,9 +21,9 @@ export const pages: readonly Page[] = [
   ['oracles', 'Two oracles', 2],
   ['setup', 'Setup', 1],
   ['overall', 'Four defects, two only in gradients', 1],
-  ['rq1', 'RQ1. Mutation finds DLPack, at a cost', 1],
-  ['rq2', 'RQ2. RO finds two gradient-only defects', 1],
-  ['rq3', 'RQ3. More classes, not more defects', 1],
+  ['rq1', 'RQ1. Does mutation find more defects?', 1],
+  ['rq2', 'RQ2. What does the same-device oracle add?', 1],
+  ['rq3', 'RQ3. Does more diversity find more defects?', 1],
   ['limitations', 'Limitations', 1],
   ['conclusion', 'Takeaways', 1],
   ['backup-cost', 'Backup: cost', 1],
@@ -208,7 +208,7 @@ function Search() {
   return <div className="me-search">
     <div>
       <TeX block math={String.raw`\sum_{\ell=1}^{L} \frac{m!}{(m-\ell)!}`}/>
-      <p><b>60,880</b> paths for m = 40, L = 3</p>
+      <p><b>81,215,200</b> paths for m = 40, L = 5</p>
     </div>
     <table className="me-plain-table">
       <tbody>
@@ -243,7 +243,13 @@ function Oracles({ step }: { step: number }) {
 }
 
 function Setup() {
-  return <div className="me-setup">
+  return <>
+    <dl className="me-rqs">
+      <dt>RQ1</dt><dd>Does mutation find more defects?</dd>
+      <dt>RQ2</dt><dd>What does the same-device oracle add?</dd>
+      <dt>RQ3</dt><dd>Does more diversity find more defects?</dd>
+    </dl>
+    <div className="me-setup">
     <table className="me-plain-table">
       <tbody>
         <tr><th>Targets</th><td>PyTorch 2.7.1, 2.15.0</td></tr>
@@ -261,7 +267,8 @@ function Setup() {
         <tr><td>Mirage</td><td>●</td><td>●</td><td>●</td></tr>
       </tbody>
     </table>
-  </div>;
+    </div>
+  </>;
 }
 
 function Overall() {
@@ -294,12 +301,13 @@ function Rq1() {
         <tr><td>Mirage w/o RO</td><td className="me-mark-text">DLPack</td><td className="me-mark-text">DLPack</td></tr>
       </tbody>
     </table>
-    <p className="me-point">8,595 mutants take the place of 8,595 original inputs.</p>
+    <p className="me-point">It finds DLPack, but its mutants take the place of 8,595 original inputs.</p>
   </>;
 }
 
 function Rq2() {
-  return <div className="me-cols">
+  return <>
+    <div className="me-cols">
     <div>
       <h3>logdet</h3>
       <p>Gradient comes back transposed</p>
@@ -312,7 +320,9 @@ function Rq2() {
       <p className="me-figure me-mark-text">28 / 28</p>
       <p>observations explained</p>
     </div>
-  </div>;
+    </div>
+    <p className="me-point">Two defects that show up only in gradients.</p>
+  </>;
 }
 
 const strategies = [
@@ -321,7 +331,8 @@ const strategies = [
 ] as const;
 function Rq3() {
   const max = 6;
-  return <div className="me-chart" role="img" aria-label="New representation classes per tensor and defects found, per search strategy">
+  return <>
+    <div className="me-chart" role="img" aria-label="New representation classes per tensor and defects found, per search strategy">
     <div className="me-chart-head"><span/><span>New classes per tensor (2.7.1)</span><span className="num">Defects (2.7.1 / 2.15.0)</span></div>
     {strategies.map(([name, classes, b1, b2]) => <div key={name} className="me-bar-row" data-mark={name === 'Bandit-1' || undefined}>
       <span>{name}</span>
@@ -329,13 +340,16 @@ function Rq3() {
         <span className="me-bar-value" style={{ left: `${classes / max * 100}%` }}>{classes.toFixed(2)}</span></div>
       <span className="num">{b1} / {b2}</span>
     </div>)}
-  </div>;
+    </div>
+    <p className="me-point">Bandit-1 finds the most classes, but only 2 of 4 defects.</p>
+  </>;
 }
 
 function Limitations() {
   return <ul className="me-list">
     <li>A finite set of constructions; each path is tried once per input</li>
-    <li>RO depends on the observation and tolerance chosen per API</li>
+    <li>For each API, RO must pick outputs that should not depend on representation</li>
+    <li>Fixed per-dtype tolerances can cause false alarms or misses</li>
     <li>One seed, one library</li>
   </ul>;
 }
@@ -368,7 +382,7 @@ function BackupCost() {
 function BackupCentaur() {
   return <table className="me-plain-table">
     <tbody>
-      <tr><th>12 APIs</th><td>in Centaur’s public issue list</td></tr>
+      <tr><th>12</th><td>APIs in Centaur’s public bug list</td></tr>
       <tr><th>3</th><td>produced no inputs</td></tr>
       <tr><th>1</th><td>no 2.7.1 baseline (det)</td></tr>
       <tr><th>6</th><td>no flags under the reported name</td></tr>

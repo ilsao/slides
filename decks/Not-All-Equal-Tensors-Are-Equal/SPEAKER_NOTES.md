@@ -40,7 +40,7 @@ Target A, path transpose then conj. Going backward gives C, which still shares S
 
 ## 10. Path search (10:15)
 
-With 40 types and length 3 there are already 60,880 paths, and we allow 5. For each input the tracker checks three things. Has this path been tried? We prefer paths that cover new ordered pairs. Is the result new? We hash a representation key. Is it a new class? If so the bandit gets a reward.
+With 40 types and paths up to length 5, that is 81,215,200 paths, and we try at most 256 per tensor. For each input the tracker checks three things. Has this path been tried? We prefer paths that cover new ordered pairs. Is the result new? We hash a representation key. Is it a new class? If so the bandit gets a reward.
 
 ## 11. Two oracles (11:30)
 
@@ -54,21 +54,21 @@ Three questions: does mutation find more defects, what does RO add, and does mor
 
 Full Mirage found four defects on 2.7.1 and two on 2.15.0; Centaur found one and zero.
 
-## 14. RQ1 (14:35)
+## 14. RQ1. Does mutation find more defects? (14:35)
 
-With the same CO budget, mutants take the place of original inputs. On 2.7.1 Centaur finds the CELU cancellation bug and we find DLPack, with no overlap. On 2.15.0 only we find something. So the DLPack result holds, but the net gain depends on which inputs the budget pushes out.
+RQ1 asks whether changing representations finds more defects when the oracle stays the same, cross-device CO. With the same CO budget, mutants take the place of original inputs. On 2.7.1 Centaur finds the CELU cancellation bug and we find DLPack, with no overlap. On 2.15.0 only we find something. So the DLPack result holds, but the net gain depends on which inputs the budget pushes out.
 
-## 15. RQ2 (15:55)
+## 15. RQ2. What does the same-device oracle add? (15:55)
 
-RO adds two defects that only show up in gradients. For logdet, the forward results agree, but the gradient comes back transposed: transpose it and the error drops from 0.185 to about 1e-15. For AvgPool2d on CUDA with channels-last, the backward pass drops the padding offset; a model of that mistake predicts all 28 observations. Gradient checks cost about 5% of worker time.
+RQ2 keeps the same runs and asks what RO finds that CO doesn't. RO adds two defects that only show up in gradients. For logdet, the forward results agree, but the gradient comes back transposed: transpose it and the error drops from 0.185 to about 1e-15. For AvgPool2d on CUDA with channels-last, the backward pass drops the padding offset; a model of that mistake predicts all 28 observations. Gradient checks cost about 5% of worker time.
 
-## 16. RQ3 (17:05)
+## 16. RQ3. Does more diversity find more defects? (17:05)
 
-All strategies issue the same number of paths. Bandit-1 finds the most new classes but only two of four defects, and none on 2.15.0. Random and the adaptive strategies find all of them. In this run, class count didn't predict which strategy finds these bugs.
+RQ3 compares seven search strategies: does reaching more representation classes mean finding more defects? All strategies issue the same number of paths. Bandit-1 finds the most new classes but only two of four defects, and none on 2.15.0. Random and the adaptive strategies find all of them. In this run, class count didn't predict which strategy finds these bugs.
 
 ## 17. Limitations (17:50)
 
-We use a finite set of constructions and try each path once per input. RO is only as good as the observation and tolerance we choose per API. And this is one seed and one library.
+We use a finite set of constructions and try each path once per input. For each API, RO has to compare only outputs that shouldn't depend on representation; output strides, for example, legitimately change. Tolerances are fixed per dtype, the same on both releases. Too tight flags harmless floating-point differences, too loose hides real errors. And this is one seed and one library.
 
 ## 18. Takeaways (18:20)
 

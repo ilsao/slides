@@ -136,9 +136,12 @@
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tol-span{stroke:var(--mark);stroke-width:2}
 
 /* Setup, results */
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-rqs{display:grid;grid-template-columns:100px 1fr;gap:8px 0;margin:0;font-size:34px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-rqs dt{font-weight:600}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-rqs dd{margin:0}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-setup{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-config :is(th,td):not(:first-child){text-align:center;width:90px;padding-right:0}
-[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-overall{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:start}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-overall{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:160px;align-items:start}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-rq1{align-self:flex-start;font-size:34px}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-rq1 :is(th,td){padding-right:72px}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-figure{font-size:56px;font-weight:600;margin-top:40px;font-variant-numeric:tabular-nums}
@@ -146,10 +149,10 @@
 
 /* RQ3 chart */
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-chart{display:flex;flex-direction:column;gap:4px}
-[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-chart-head,[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-row{display:grid;grid-template-columns:220px 1fr 200px;gap:24px;align-items:center}
-[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-chart-head{font-size:24px;padding-bottom:8px}
-[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-row{height:62px;font-size:30px}
-[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-track{position:relative;height:30px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-chart-head,[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-row{display:grid;grid-template-columns:220px 1fr 260px;gap:24px;align-items:center}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-chart-head{font-size:24px;padding-bottom:4px;white-space:nowrap}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-row{height:50px;font-size:30px}
+[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-track{position:relative;height:26px}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar{height:100%;background:#b8bec4}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-value{position:absolute;top:50%;transform:translate(14px,-50%);font-size:24px;font-variant-numeric:tabular-nums}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-bar-row[data-mark]{color:var(--mark);font-weight:600}
