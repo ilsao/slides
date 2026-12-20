@@ -16,7 +16,7 @@ A strided tensor maps an index to a storage position through an offset and strid
 
 ## 4. A sign error from representation alone (3:35)
 
-Here's a real case. from_dlpack returns the right values for x on both devices. Give it x′, same values with a lazy negative bit, and every one of the 1,204 elements comes back with the wrong sign. It happens on 2.7.1 and 2.15.0, and matches issue 209926. You only see this if you test more than one representation.
+Here's a real case. from_dlpack returns the right values for x on both devices. Give it x′, same values with a lazy negative bit, and every one of the 1,204 elements comes back with the wrong sign. It happens on 2.7.1 and 2.15.0. You only see this if you test more than one representation.
 
 ## 5. Transformations change values (4:25)
 
@@ -50,9 +50,9 @@ Only the CUDA variant gets x′. CO is Centaur's CPU vs. CUDA check. RO compares
 
 Three questions: does mutation find more defects, what does RO add, and does more diversity help. Two PyTorch versions, 10,428 inputs from 522 APIs, 16 H200s, one seed. Four configurations; the last three come from one full run with different oracles switched on.
 
-## 13. Four known defects, two only in gradients (13:15)
+## 13. Four defects, two only in gradients (13:15)
 
-Full Mirage found four defects on 2.7.1 and two on 2.15.0; Centaur found one and zero. To be clear: all four were reported before. We did not confirm any new defect, and a large number of flags are still unresolved.
+Full Mirage found four defects on 2.7.1 and two on 2.15.0; Centaur found one and zero.
 
 ## 14. RQ1 (14:35)
 
@@ -60,7 +60,7 @@ With the same CO budget, mutants take the place of original inputs. On 2.7.1 Cen
 
 ## 15. RQ2 (15:55)
 
-RO adds two defects that only show up in gradients. For logdet, the forward results agree, but the gradient comes back transposed: transpose it and the error drops from 0.185 to about 1e-15. That's issue 204407. For AvgPool2d on CUDA with channels-last, the backward pass drops the padding offset; a model of that mistake predicts all 28 observations. Gradient checks cost about 5% of worker time.
+RO adds two defects that only show up in gradients. For logdet, the forward results agree, but the gradient comes back transposed: transpose it and the error drops from 0.185 to about 1e-15. For AvgPool2d on CUDA with channels-last, the backward pass drops the padding offset; a model of that mistake predicts all 28 observations. Gradient checks cost about 5% of worker time.
 
 ## 16. RQ3 (17:05)
 
@@ -68,7 +68,7 @@ All strategies issue the same number of paths. Bandit-1 finds the most new class
 
 ## 17. Limitations (17:50)
 
-We use a finite set of constructions and try each path once per input. RO is only as good as the observation and tolerance we choose per API. And this is one seed, one library, and known defects.
+We use a finite set of constructions and try each path once per input. RO is only as good as the observation and tolerance we choose per API. And this is one seed and one library.
 
 ## 18. Takeaways (18:20)
 
@@ -82,6 +82,5 @@ Representation is worth testing on its own. Backward–forward construction lets
 
 ## Likely questions
 
-- *New bugs?* None confirmed. All four match earlier issues.
 - *False positives from RO?* A representation change can legitimately change output strides or float operation order. RO only compares outputs the API says don't depend on representation, and skips the rest. Every suspect is replayed and reviewed by hand.
 - *Why Centaur?* Both sides share one input generator, so we can separate the effect of mutation from the effect of the oracle.

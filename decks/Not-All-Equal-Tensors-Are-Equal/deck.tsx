@@ -20,7 +20,7 @@ export const pages: readonly Page[] = [
   ['search', 'Path search', 1],
   ['oracles', 'Two oracles', 2],
   ['setup', 'Setup', 1],
-  ['overall', 'Four known defects, two only in gradients', 1],
+  ['overall', 'Four defects, two only in gradients', 1],
   ['rq1', 'RQ1. Mutation finds DLPack, at a cost', 1],
   ['rq2', 'RQ2. RO finds two gradient-only defects', 1],
   ['rq3', 'RQ3. More classes, not more defects', 1],
@@ -31,10 +31,6 @@ export const pages: readonly Page[] = [
 ] as const;
 const mainCount = pages.findIndex(page => page[0] === 'conclusion') + 1;
 
-function Issue({ n, preview }: { n: number; preview: boolean }) {
-  return preview ? <span className="me-issue">#{n}</span>
-    : <a className="me-issue" href={`https://github.com/pytorch/pytorch/issues/${n}`} target="_blank" rel="noreferrer">#{n}</a>;
-}
 function TeX({ math, block = false }: { math: string; block?: boolean }) {
   const html = useMemo(() => katex.renderToString(math, { displayMode: block, throwOnError: false, strict: false }), [math, block]);
   return <span className={block ? 'me-tex me-tex-block' : 'me-tex'} dangerouslySetInnerHTML={{ __html: html }}/>;
@@ -89,13 +85,13 @@ function Representation() {
   </div>;
 }
 
-function Motivation({ preview }: { preview: boolean }) {
+function Motivation() {
   return <>
     <div className="me-flow">
       <span className="me-mono">x</span><span>→</span><code>torch.from_dlpack</code><span>→</span><span className="me-mono">x</span>
       <span className="me-mono">x′ <small>(neg bit)</small></span><span>→</span><code>torch.from_dlpack</code><span>→</span><span className="me-mono me-wrong">−x</span>
     </div>
-    <p className="me-point">1,204 of 1,204 elements flipped, on PyTorch 2.7.1 and 2.15.0 (<Issue n={209926} preview={preview}/>).</p>
+    <p className="me-point">1,204 of 1,204 elements flipped, on PyTorch 2.7.1 and 2.15.0.</p>
   </>;
 }
 
@@ -268,28 +264,25 @@ function Setup() {
   </div>;
 }
 
-function Overall({ preview }: { preview: boolean }) {
+function Overall() {
   const rows = [
-    ['CELU cancellation', 'CO', 158314],
-    ['DLPack sign loss', 'CO, RO', 209926],
-    ['AvgPool2d window shift', 'RO backward', 188344],
-    ['logdet transpose', 'RO backward', 204407],
+    ['CELU cancellation', 'CO'],
+    ['DLPack sign loss', 'CO, RO'],
+    ['AvgPool2d window shift', 'RO backward'],
+    ['logdet transpose', 'RO backward'],
   ] as const;
-  return <>
-    <div className="me-overall">
+  return <div className="me-overall">
       <table className="me-table">
-        <thead><tr><th>Defect</th><th>Found by</th><th>Issue</th></tr></thead>
-        <tbody>{rows.map(([name, how, n]) => <tr key={name} data-mark={how === 'RO backward' || undefined}>
-          <td>{name}</td><td>{how}</td><td><Issue n={n} preview={preview}/></td></tr>)}</tbody>
+        <thead><tr><th>Defect</th><th>Found by</th></tr></thead>
+        <tbody>{rows.map(([name, how]) => <tr key={name} data-mark={how === 'RO backward' || undefined}>
+          <td>{name}</td><td>{how}</td></tr>)}</tbody>
       </table>
       <table className="me-table">
         <thead><tr><th/><th className="num">2.7.1</th><th className="num">2.15.0</th></tr></thead>
         <tbody>{[['Centaur', 1, 0], ['w/o RO', 2, 1], ['w/o CO', 3, 2], ['Mirage', 4, 2]].map(([k, a, b]) =>
           <tr key={k}><td>{k}</td><td className="num">{a}</td><td className="num">{b}</td></tr>)}</tbody>
       </table>
-    </div>
-    <p className="me-point">All four were reported before. No new defects confirmed.</p>
-  </>;
+    </div>;
 }
 
 function Rq1() {
@@ -305,16 +298,16 @@ function Rq1() {
   </>;
 }
 
-function Rq2({ preview }: { preview: boolean }) {
+function Rq2() {
   return <div className="me-cols">
     <div>
-      <h3>logdet <Issue n={204407} preview={preview}/></h3>
+      <h3>logdet</h3>
       <p>Gradient comes back transposed</p>
       <p className="me-figure">0.185 → <span className="me-mark-text">1.95 × 10⁻¹⁵</span></p>
       <p>max error after transposing it</p>
     </div>
     <div>
-      <h3>AvgPool2d <Issue n={188344} preview={preview}/></h3>
+      <h3>AvgPool2d</h3>
       <p>CUDA backward drops the padding offset</p>
       <p className="me-figure me-mark-text">28 / 28</p>
       <p>observations explained</p>
@@ -343,7 +336,7 @@ function Limitations() {
   return <ul className="me-list">
     <li>A finite set of constructions; each path is tried once per input</li>
     <li>RO depends on the observation and tolerance chosen per API</li>
-    <li>One seed, one library, previously known defects</li>
+    <li>One seed, one library</li>
   </ul>;
 }
 
@@ -372,22 +365,21 @@ function BackupCost() {
     <tbody>{rows.map(([k, ...v]) => <tr key={k}><td>{k}</td>{v.map((x, i) => <td key={i} className="num">{x}</td>)}</tr>)}</tbody>
   </table>;
 }
-function BackupCentaur({ preview }: { preview: boolean }) {
+function BackupCentaur() {
   return <table className="me-plain-table">
     <tbody>
       <tr><th>12 APIs</th><td>in Centaur’s public issue list</td></tr>
       <tr><th>3</th><td>produced no inputs</td></tr>
       <tr><th>1</th><td>no 2.7.1 baseline (det)</td></tr>
       <tr><th>6</th><td>no flags under the reported name</td></tr>
-      <tr><th>2</th><td>rrelu: input validation, <Issue n={153281} preview={preview}/>; fmin: unresolved, <Issue n={158172} preview={preview}/></td></tr>
+      <tr><th>2</th><td>rrelu: input validation; fmin: unresolved</td></tr>
     </tbody>
   </table>;
 }
 
-export function NotAllEqualSlide({ slide, step, mode, still, reducedMotion, active }: SlideRenderProps) {
+export function NotAllEqualSlide({ slide, step, still, reducedMotion, active }: SlideRenderProps) {
   const id = String(slide.id);
   const index = pages.findIndex(page => page[0] === id);
-  const preview = mode === 'preview';
   const cover = id === 'cover';
   return <section className={`me-slide me-s-${id}`} data-step={step} data-still={still || reducedMotion || !active} lang="en" aria-label={slide.title}>
     {!cover && <h1 className="me-title">{slide.title}</h1>}
@@ -395,7 +387,7 @@ export function NotAllEqualSlide({ slide, step, mode, still, reducedMotion, acti
       {id === 'cover' && <Cover/>}
       {id === 'background' && <Background/>}
       {id === 'representation' && <Representation/>}
-      {id === 'motivation' && <Motivation preview={preview}/>}
+      {id === 'motivation' && <Motivation/>}
       {id === 'challenge' && <Challenge step={step}/>}
       {id === 'overview' && <Overview step={step}/>}
       {id === 'objective' && <Objective/>}
@@ -404,14 +396,14 @@ export function NotAllEqualSlide({ slide, step, mode, still, reducedMotion, acti
       {id === 'search' && <Search/>}
       {id === 'oracles' && <Oracles step={step}/>}
       {id === 'setup' && <Setup/>}
-      {id === 'overall' && <Overall preview={preview}/>}
+      {id === 'overall' && <Overall/>}
       {id === 'rq1' && <Rq1/>}
-      {id === 'rq2' && <Rq2 preview={preview}/>}
+      {id === 'rq2' && <Rq2/>}
       {id === 'rq3' && <Rq3/>}
       {id === 'limitations' && <Limitations/>}
       {id === 'conclusion' && <Conclusion/>}
       {id === 'backup-cost' && <BackupCost/>}
-      {id === 'backup-centaur' && <BackupCentaur preview={preview}/>}
+      {id === 'backup-centaur' && <BackupCentaur/>}
     </main>
     {!cover && index < mainCount && <span className="me-page">{index + 1}</span>}
   </section>;

@@ -17,7 +17,6 @@
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-page{position:absolute;right:112px;bottom:40px;font-size:20px;font-variant-numeric:tabular-nums}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-point{font-size:36px}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-mark-text{color:var(--mark);fill:var(--mark)}
-[data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-issue{font-family:var(--mono);font-size:.8em;text-decoration:none}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] [data-show="false"]{visibility:hidden}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tex-block .katex-display{margin:0;text-align:left}
 [data-deck="Not-All-Equal-Tensors-Are-Equal"] .me-tex-block .katex-display>.katex{text-align:left}
