@@ -60,7 +60,7 @@ function Cover() {
   return <div className="me-cover">
     <h1>Not All Equal Tensors Are Equal</h1>
     <h2>Representation-Aware Fuzzing of Deep Learning Libraries</h2>
-    <p className="me-cover-authors">Chen En Lo, Cheng Fu Tu, Shu An Chen</p>
+    <p className="me-cover-authors">Group23 Chen En Lo</p>
     <p>National Yang Ming Chiao Tung University</p>
   </div>;
 }
