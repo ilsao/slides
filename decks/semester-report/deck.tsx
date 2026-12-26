@@ -51,7 +51,7 @@ export const chapters = [
     title: 'Architecture',
     id: 'architecture',
     src: flock,
-    focus: '50% 32%',
+    focus: '50% var(--flock-y, 32%)',
     color: '#006b79',
   },
   {
