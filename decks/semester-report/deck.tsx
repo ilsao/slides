@@ -10,6 +10,7 @@ import { refs as r, type Source } from './evidence';
 import snow from './assets/snow.jpg';
 import forest from './assets/forest.jpg';
 import lake from './assets/lake.jpg';
+import reflection from './assets/reflection.jpg';
 import horizon from './assets/horizon.jpg';
 import surf from './assets/surf.jpg';
 import flock from './assets/flock.jpg';
@@ -325,7 +326,7 @@ function Slide({ slide, step, still, active, reducedMotion, mode }: SlideRenderP
     >
       <div className="sr-scenery" aria-hidden>
         <img
-          src={page.kind === 'cover' || end ? horizon : section.src}
+          src={page.kind === 'cover' ? reflection : end ? horizon : section.src}
           alt=""
           decoding="sync"
           style={{ objectPosition: section.focus }}
